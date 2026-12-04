@@ -1,0 +1,1305 @@
+{
+  "requestedSamplingIntervalUs": 500,
+  "measuredPairs": 12,
+  "warmupPairs": 4,
+  "units": "Count of Chromium samples; exclusive counts sum to the sample total. Inclusive counts overlap. Includes idle, GC and unmapped frames.",
+  "profiles": [
+    {
+      "name": "apollo-1.cpuprofile",
+      "sha256": "bf930b6225649d6f23a408fb007d285c5e8d12c0ff3a2b73dc9ddfa69d928240",
+      "samples": 75
+    },
+    {
+      "name": "apollo-2.cpuprofile",
+      "sha256": "30a9803d26dbab10894948a13d4f210fd0237ff985daf9037ec0664cef31b793",
+      "samples": 65
+    },
+    {
+      "name": "apollo-3.cpuprofile",
+      "sha256": "b075985743d63a89f665e2757e4a2b1b8b575132bb67cf2b51a2eefa4ce6d4e6",
+      "samples": 75
+    },
+    {
+      "name": "apollo-4.cpuprofile",
+      "sha256": "2890268d9f3dca7656a860c0fbccdd5901ccca02839869042c35af87b42d2984",
+      "samples": 92
+    },
+    {
+      "name": "apollo-5.cpuprofile",
+      "sha256": "633f9b45cabffd92025f87d031a696b03b98c455f5ed7192bf744bd31ab6a46c",
+      "samples": 68
+    },
+    {
+      "name": "apollo-6.cpuprofile",
+      "sha256": "bc217a73ac78d50342bc65f8e786886783cf3765924fea4fb889f40a1ce66fb3",
+      "samples": 68
+    },
+    {
+      "name": "apollo-7.cpuprofile",
+      "sha256": "4f0a322e3ee24c5136fcfc48ad446b59ab3b92da9849117ad92b86c789f63c04",
+      "samples": 75
+    },
+    {
+      "name": "apollo-8.cpuprofile",
+      "sha256": "e3a592adf7256f8ba280b0da7d94181b59ecaabc377767860f492bc39ed97236",
+      "samples": 65
+    },
+    {
+      "name": "apollo-9.cpuprofile",
+      "sha256": "a81998698137f5afa17083699726c739ea71a6d485bfe15631965924a96012a5",
+      "samples": 69
+    },
+    {
+      "name": "apollo-10.cpuprofile",
+      "sha256": "6eed03fb834e90efa8000fd6b5bd48f27080739e8ceada59a5618ec107083fc9",
+      "samples": 69
+    },
+    {
+      "name": "apollo-11.cpuprofile",
+      "sha256": "9e6cbbb63586bb470f8b2d48d0f077331973ef0eaf6398f3cdd700eb904ded80",
+      "samples": 69
+    },
+    {
+      "name": "apollo-12.cpuprofile",
+      "sha256": "9d9a1738c06773d9909ee293f12abf55a04890295a0304fdf83c2e720e7a4e1d",
+      "samples": 70
+    },
+    {
+      "name": "tandrove-1.cpuprofile",
+      "sha256": "cccfe558ad4772f03446b5a3b64086cc4e6636d04757fb2415b684cd3ff15650",
+      "samples": 127
+    },
+    {
+      "name": "tandrove-2.cpuprofile",
+      "sha256": "5fcd12751df2c561dea4ea1c363885d231f68b40ac96ceec02479ccd113f3a07",
+      "samples": 106
+    },
+    {
+      "name": "tandrove-3.cpuprofile",
+      "sha256": "4d2edb4c66cb1bd6dd74d92f2f5a6620980021329d33deef097c408a8f5efc3f",
+      "samples": 143
+    },
+    {
+      "name": "tandrove-4.cpuprofile",
+      "sha256": "7a8fb03527fc6c03b536a2fa981dc30eaa6f6d489bbd67d27e36154a9bca50d3",
+      "samples": 129
+    },
+    {
+      "name": "tandrove-5.cpuprofile",
+      "sha256": "d290a7e175c280e4979e8b82fce331b94cf63f8594d0b9e37a9eb2eaca4f7ac2",
+      "samples": 119
+    },
+    {
+      "name": "tandrove-6.cpuprofile",
+      "sha256": "f17c0ee48e2a009f4a7163ec2dee6b476bfe870760a193aadca4970a4f3ca9ad",
+      "samples": 118
+    },
+    {
+      "name": "tandrove-7.cpuprofile",
+      "sha256": "d29e5f34490028f78d74140b001f95cc477fef16b177b72f0484286122df2b3e",
+      "samples": 116
+    },
+    {
+      "name": "tandrove-8.cpuprofile",
+      "sha256": "a265f0cf6df485b78c20d74ea53e18673ce389088448a766d0e0473df78d6438",
+      "samples": 104
+    },
+    {
+      "name": "tandrove-9.cpuprofile",
+      "sha256": "6429d0c5fabeff2f4c3e06fa68eb50d90fc85812e61fcc3012fef34ea8eced38",
+      "samples": 135
+    },
+    {
+      "name": "tandrove-10.cpuprofile",
+      "sha256": "4b84441e91d01cdb6ad6a3e2bf8b78c3f9919fba455ab9551e12252d39d8237a",
+      "samples": 121
+    },
+    {
+      "name": "tandrove-11.cpuprofile",
+      "sha256": "84b77066dae20c9e36eedd8927f5e0426e7c392bc93ddb46810050b955cb537c",
+      "samples": 124
+    },
+    {
+      "name": "tandrove-12.cpuprofile",
+      "sha256": "ebb51ace88cc0bf9b60c87993476d5b4846f8fd76070437184439c3c3a275664",
+      "samples": 115
+    }
+  ],
+  "clients": {
+    "apollo": {
+      "sampleCount": 860,
+      "selfFiles": [
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts",
+          "samples": 115
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/helpers.ts",
+          "samples": 88
+        },
+        {
+          "site": "@wry/context/src/slot.ts",
+          "samples": 83
+        },
+        {
+          "site": "optimism/src/dep.ts",
+          "samples": 71
+        },
+        {
+          "site": "(idle)",
+          "samples": 68
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts",
+          "samples": 55
+        },
+        {
+          "site": "(garbage collector)",
+          "samples": 42
+        },
+        {
+          "site": "@apollo/src/utilities/internal/DeepMerger.ts",
+          "samples": 42
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/policies.ts",
+          "samples": 39
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts",
+          "samples": 38
+        },
+        {
+          "site": "@wry/trie/src/index.ts",
+          "samples": 35
+        },
+        {
+          "site": "apps/billing-demo/bench/matched-view.ts",
+          "samples": 29
+        },
+        {
+          "site": "optimism/src/entry.ts",
+          "samples": 28
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/key-extractor.ts",
+          "samples": 27
+        },
+        {
+          "site": "(program)",
+          "samples": 14
+        },
+        {
+          "site": "packages/common/http/src/xhr.ts",
+          "samples": 11
+        },
+        {
+          "site": "insertBefore",
+          "samples": 10
+        },
+        {
+          "site": "@apollo/src/utilities/internal/getStoreKeyName.ts",
+          "samples": 9
+        },
+        {
+          "site": "@wry/caches/src/strong.ts",
+          "samples": 4
+        },
+        {
+          "site": "@wry/equality/src/index.ts",
+          "samples": 4
+        },
+        {
+          "site": "createTextNode",
+          "samples": 4
+        },
+        {
+          "site": "@apollo/src/utilities/graphql/storeUtils.ts",
+          "samples": 3
+        },
+        {
+          "site": "@wry/caches/src/weak.ts",
+          "samples": 3
+        },
+        {
+          "site": "graphql/language/visitor.mjs",
+          "samples": 3
+        },
+        {
+          "site": "@apollo/src/utilities/internal/mergeDeepArray.ts",
+          "samples": 2
+        },
+        {
+          "site": "@apollo/src/utilities/internal/storeKeyNameFromField.ts",
+          "samples": 2
+        },
+        {
+          "site": "createElement",
+          "samples": 2
+        },
+        {
+          "site": "graphql/language/ast.mjs",
+          "samples": 2
+        },
+        {
+          "site": "packages/core/src/render3/interfaces/lview_tracking.ts",
+          "samples": 2
+        },
+        {
+          "site": "packages/core/src/render3/util/stringify_utils.ts",
+          "samples": 2
+        },
+        {
+          "site": "packages/platform-browser/src/dom/dom_renderer.ts",
+          "samples": 2
+        },
+        {
+          "site": "@apollo/src/core/ObservableQuery.ts",
+          "samples": 1
+        },
+        {
+          "site": "@apollo/src/link/utils/createOperation.ts",
+          "samples": 1
+        },
+        {
+          "site": "@apollo/src/utilities/internal/isField.ts",
+          "samples": 1
+        },
+        {
+          "site": "@apollo/src/utilities/internal/resultKeyNameFromField.ts",
+          "samples": 1
+        },
+        {
+          "site": "ng:///zw.js",
+          "samples": 1
+        },
+        {
+          "site": "optimism/src/index.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/common/http/src/request.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/primitives/signals/src/signal.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/application/application_ref.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/instructions/control_flow.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/list_reconciliation.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/util/view_utils.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/view_manipulation.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/view/container.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/util/callback_scheduler.ts",
+          "samples": 1
+        },
+        {
+          "site": "queueMicrotask",
+          "samples": 1
+        },
+        {
+          "site": "rxjs/src/internal/Observable.ts",
+          "samples": 1
+        },
+        {
+          "site": "rxjs/src/internal/scheduler/QueueAction.ts",
+          "samples": 1
+        },
+        {
+          "site": "rxjs/src/internal/Subscription.ts",
+          "samples": 1
+        },
+        {
+          "site": "XMLHttpRequest",
+          "samples": 1
+        }
+      ],
+      "topSelfFrames": [
+        {
+          "site": "@apollo/src/cache/inmemory/helpers.ts:84 fieldNameFromStoreName",
+          "samples": 87
+        },
+        {
+          "site": "@wry/context/src/slot.ts:31 hasValue",
+          "samples": 78
+        },
+        {
+          "site": "(idle)",
+          "samples": 68
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:276 processSelectionSet",
+          "samples": 58
+        },
+        {
+          "site": "optimism/src/dep.ts:33 depend",
+          "samples": 51
+        },
+        {
+          "site": "(garbage collector)",
+          "samples": 42
+        },
+        {
+          "site": "@wry/trie/src/index.ts:31 lookupArray",
+          "samples": 30
+        },
+        {
+          "site": "apps/billing-demo/bench/matched-view.ts:232 runMatchedTrial",
+          "samples": 24
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts:80 get",
+          "samples": 23
+        },
+        {
+          "site": "@apollo/src/utilities/internal/DeepMerger.ts:89 sourceKey",
+          "samples": 20
+        },
+        {
+          "site": "optimism/src/dep.ts:48 r.dirty",
+          "samples": 20
+        },
+        {
+          "site": "optimism/src/entry.ts:140 dependOn",
+          "samples": 19
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:517 selection",
+          "samples": 16
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:592 flatten",
+          "samples": 16
+        },
+        {
+          "site": "(program)",
+          "samples": 14
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:468 execSelectionSetImpl",
+          "samples": 14
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/policies.ts:686 getTypePolicy",
+          "samples": 12
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:107 getContextFlavor",
+          "samples": 12
+        },
+        {
+          "site": "@apollo/src/utilities/internal/DeepMerger.ts:51 merge",
+          "samples": 11
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/key-extractor.ts:27 lookupSpecifierInfo",
+          "samples": 10
+        },
+        {
+          "site": "insertBefore",
+          "samples": 10
+        },
+        {
+          "site": "packages/common/http/src/xhr.ts:233 (anonymous)",
+          "samples": 10
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts:763 depend",
+          "samples": 9
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/policies.ts:764 getFieldPolicy",
+          "samples": 9
+        },
+        {
+          "site": "@apollo/src/utilities/internal/getStoreKeyName.ts:27 Object.assign.setStringify",
+          "samples": 9
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts:681 getFieldValue",
+          "samples": 8
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/key-extractor.ts:186 (anonymous)",
+          "samples": 8
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/key-extractor.ts:42 NB.e.keyFieldsFn.e.keyFieldsFn",
+          "samples": 8
+        },
+        {
+          "site": "@apollo/src/utilities/internal/DeepMerger.ts:120 shallowCopyForMerge",
+          "samples": 8
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:350 (anonymous)",
+          "samples": 7
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:520 processFieldValue",
+          "samples": 7
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/policies.ts:941 readField",
+          "samples": 6
+        },
+        {
+          "site": "optimism/src/entry.ts:254 eachParent",
+          "samples": 6
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts:123 merge",
+          "samples": 5
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:720 execSubSelectedArrayImpl",
+          "samples": 5
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:146 writeToStore",
+          "samples": 5
+        },
+        {
+          "site": "@wry/context/src/slot.ts:62 withValue",
+          "samples": 5
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts:99 lookup",
+          "samples": 4
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/policies.ts:887 getStoreFieldName",
+          "samples": 4
+        },
+        {
+          "site": "createTextNode",
+          "samples": 4
+        }
+      ],
+      "topInclusiveFrames": [
+        {
+          "site": "(root)",
+          "samples": 860
+        },
+        {
+          "site": "rxjs/src/internal/util/errorContext.ts:12 errorContext",
+          "samples": 666
+        },
+        {
+          "site": "packages/common/http/src/xhr.ts:233 (anonymous)",
+          "samples": 662
+        },
+        {
+          "site": "rxjs/src/internal/Subscriber.ts:67 e.next",
+          "samples": 658
+        },
+        {
+          "site": "rxjs/src/internal/operators/OperatorSubscriber.ts:68 c._next",
+          "samples": 656
+        },
+        {
+          "site": "rxjs/src/internal/Subject.ts:59 e.next",
+          "samples": 654
+        },
+        {
+          "site": "rxjs/src/internal/Subject.ts:60 (anonymous)",
+          "samples": 654
+        },
+        {
+          "site": "rxjs/src/internal/Subscriber.ts:151 t.next",
+          "samples": 654
+        },
+        {
+          "site": "http/src/http-link.ts:130 response",
+          "samples": 652
+        },
+        {
+          "site": "rxjs/src/internal/operators/filter.ts:72 (anonymous)",
+          "samples": 652
+        },
+        {
+          "site": "rxjs/src/internal/operators/map.ts:54 (anonymous)",
+          "samples": 652
+        },
+        {
+          "site": "rxjs/src/internal/operators/mergeInternals.ts:74 (anonymous)",
+          "samples": 652
+        },
+        {
+          "site": "rxjs/src/internal/operators/share.ts:225 next",
+          "samples": 652
+        },
+        {
+          "site": "rxjs/src/internal/operators/switchMap.ts:114 (anonymous)",
+          "samples": 652
+        },
+        {
+          "site": "rxjs/src/internal/ReplaySubject.ts:58 e.next",
+          "samples": 652
+        },
+        {
+          "site": "rxjs/src/internal/Subscriber.ts:112 e._next",
+          "samples": 652
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/inMemoryCache.ts:704 batch",
+          "samples": 650
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/inMemoryCache.ts:715 layer",
+          "samples": 650
+        },
+        {
+          "site": "@apollo/src/core/QueryInfo.ts:144 markQueryResult",
+          "samples": 650
+        },
+        {
+          "site": "@apollo/src/core/QueryInfo.ts:231 cache",
+          "samples": 650
+        },
+        {
+          "site": "@apollo/src/core/QueryManager.ts:1079 incoming",
+          "samples": 650
+        },
+        {
+          "site": "@wry/context/src/slot.ts:62 withValue",
+          "samples": 408
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/inMemoryCache.ts:530 diff",
+          "samples": 348
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:198 options",
+          "samples": 348
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:318 diffQueryAgainstStore",
+          "samples": 348
+        },
+        {
+          "site": "@apollo/src/core/QueryInfo.ts:302 getDiff",
+          "samples": 348
+        },
+        {
+          "site": "optimism/src/entry.ts:177 reallyRecompute",
+          "samples": 348
+        },
+        {
+          "site": "optimism/src/entry.ts:88 recompute",
+          "samples": 348
+        },
+        {
+          "site": "optimism/src/index.ts:154 c",
+          "samples": 348
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:238 options",
+          "samples": 347
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:468 execSelectionSetImpl",
+          "samples": 347
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:720 execSubSelectedArrayImpl",
+          "samples": 347
+        },
+        {
+          "site": "@apollo/src/cache/core/cache.ts:947 writeQuery",
+          "samples": 303
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/inMemoryCache.ts:462 write",
+          "samples": 303
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:146 writeToStore",
+          "samples": 303
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:517 selection",
+          "samples": 264
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:276 processSelectionSet",
+          "samples": 258
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:520 processFieldValue",
+          "samples": 257
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/readFromStore.ts:745 (anonymous)",
+          "samples": 255
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts:763 depend",
+          "samples": 217
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/policies.ts:941 readField",
+          "samples": 216
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts:681 getFieldValue",
+          "samples": 209
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts:80 get",
+          "samples": 201
+        },
+        {
+          "site": "optimism/src/dep.ts:33 depend",
+          "samples": 148
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/helpers.ts:84 fieldNameFromStoreName",
+          "samples": 87
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:350 (anonymous)",
+          "samples": 87
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:535 (anonymous)",
+          "samples": 86
+        },
+        {
+          "site": "@wry/context/src/slot.ts:31 hasValue",
+          "samples": 78
+        },
+        {
+          "site": "@wry/context/src/slot.ts:56 getValue",
+          "samples": 78
+        },
+        {
+          "site": "(idle)",
+          "samples": 68
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/policies.ts:425 identify",
+          "samples": 63
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:559 flattenFields",
+          "samples": 60
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/policies.ts:469 (anonymous)",
+          "samples": 59
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:592 flatten",
+          "samples": 58
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/policies.ts:887 getStoreFieldName",
+          "samples": 47
+        },
+        {
+          "site": "(garbage collector)",
+          "samples": 42
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/entityStore.ts:123 merge",
+          "samples": 40
+        },
+        {
+          "site": "@apollo/src/cache/inmemory/writeToStore.ts:609 selection",
+          "samples": 39
+        },
+        {
+          "site": "apps/billing-demo/bench/matched-view.ts:232 runMatchedTrial",
+          "samples": 37
+        },
+        {
+          "site": "packages/core/src/zone/ng_zone.ts:564 run",
+          "samples": 37
+        }
+      ]
+    },
+    "tandrove": {
+      "sampleCount": 1457,
+      "selfFiles": [
+        {
+          "site": "packages/core/dist/acquisition-versions.js",
+          "samples": 506
+        },
+        {
+          "site": "packages/core/dist/definition.js",
+          "samples": 299
+        },
+        {
+          "site": "packages/core/dist/state-store.js",
+          "samples": 187
+        },
+        {
+          "site": "packages/core/dist/acquisition-reconciliation.js",
+          "samples": 102
+        },
+        {
+          "site": "packages/core/dist/acquisition-coverage.js",
+          "samples": 85
+        },
+        {
+          "site": "(idle)",
+          "samples": 73
+        },
+        {
+          "site": "apps/billing-demo/bench/matched-view.ts",
+          "samples": 37
+        },
+        {
+          "site": "(garbage collector)",
+          "samples": 36
+        },
+        {
+          "site": "(program)",
+          "samples": 20
+        },
+        {
+          "site": "packages/graphql/dist/decoder.js",
+          "samples": 18
+        },
+        {
+          "site": "packages/core/dist/state-identity.js",
+          "samples": 12
+        },
+        {
+          "site": "insertBefore",
+          "samples": 11
+        },
+        {
+          "site": "graphql/language/visitor.mjs",
+          "samples": 10
+        },
+        {
+          "site": "packages/graphql/dist/http-transport.js",
+          "samples": 10
+        },
+        {
+          "site": "packages/core/dist/acquisition-scheduler.js",
+          "samples": 9
+        },
+        {
+          "site": "graphql/jsutils/instanceOf.mjs",
+          "samples": 8
+        },
+        {
+          "site": "packages/core/src/render3/util/stringify_utils.ts",
+          "samples": 5
+        },
+        {
+          "site": "createElement",
+          "samples": 3
+        },
+        {
+          "site": "graphql/validation/validate.mjs",
+          "samples": 3
+        },
+        {
+          "site": "createTextNode",
+          "samples": 2
+        },
+        {
+          "site": "fetch",
+          "samples": 2
+        },
+        {
+          "site": "graphql/type/definition.mjs",
+          "samples": 2
+        },
+        {
+          "site": "packages/graphql/dist/definition.js",
+          "samples": 2
+        },
+        {
+          "site": "packages/graphql/dist/operation.js",
+          "samples": 2
+        },
+        {
+          "site": "AbortController",
+          "samples": 1
+        },
+        {
+          "site": "appendChild",
+          "samples": 1
+        },
+        {
+          "site": "graphql/language/lexer.mjs",
+          "samples": 1
+        },
+        {
+          "site": "graphql/language/parser.mjs",
+          "samples": 1
+        },
+        {
+          "site": "graphql/language/printer.mjs",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/dist/acquisition.js",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/interfaces/lview_tracking.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/state.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/util/view_utils.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/view_manipulation.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/core/src/render3/view/construction.ts",
+          "samples": 1
+        },
+        {
+          "site": "packages/platform-browser/src/dom/dom_renderer.ts",
+          "samples": 1
+        }
+      ],
+      "topSelfFrames": [
+        {
+          "site": "packages/core/dist/acquisition-versions.js:74 filter",
+          "samples": 337
+        },
+        {
+          "site": "packages/core/dist/definition.js:16 copy",
+          "samples": 143
+        },
+        {
+          "site": "packages/core/dist/definition.js:15 copyInput",
+          "samples": 78
+        },
+        {
+          "site": "packages/core/dist/definition.js:64 canonicalInput",
+          "samples": 78
+        },
+        {
+          "site": "(idle)",
+          "samples": 73
+        },
+        {
+          "site": "packages/core/dist/acquisition-versions.js:100 change",
+          "samples": 71
+        },
+        {
+          "site": "packages/core/dist/acquisition-reconciliation.js:10 reconcileAcquisition",
+          "samples": 67
+        },
+        {
+          "site": "packages/core/dist/acquisition-versions.js:101 child",
+          "samples": 60
+        },
+        {
+          "site": "packages/core/dist/state-store.js:141 projectionSignature",
+          "samples": 57
+        },
+        {
+          "site": "packages/core/dist/acquisition-versions.js:108 committed",
+          "samples": 37
+        },
+        {
+          "site": "(garbage collector)",
+          "samples": 36
+        },
+        {
+          "site": "packages/core/dist/state-store.js:183 (anonymous)",
+          "samples": 36
+        },
+        {
+          "site": "packages/core/dist/acquisition-coverage.js:15 fieldAtPath",
+          "samples": 28
+        },
+        {
+          "site": "apps/billing-demo/bench/matched-view.ts:232 runMatchedTrial",
+          "samples": 24
+        },
+        {
+          "site": "packages/core/dist/acquisition-coverage.js:3 pathPrefix",
+          "samples": 22
+        },
+        {
+          "site": "packages/core/dist/state-store.js:214 compute",
+          "samples": 22
+        },
+        {
+          "site": "(program)",
+          "samples": 20
+        },
+        {
+          "site": "packages/core/dist/acquisition-coverage.js:31 path",
+          "samples": 19
+        },
+        {
+          "site": "packages/core/dist/state-store.js:8 pathTokens",
+          "samples": 14
+        },
+        {
+          "site": "packages/core/dist/acquisition-coverage.js:5 (anonymous)",
+          "samples": 13
+        },
+        {
+          "site": "packages/core/dist/state-store.js:348 commit",
+          "samples": 13
+        },
+        {
+          "site": "packages/core/dist/acquisition-reconciliation.js:4 errorMessages",
+          "samples": 12
+        },
+        {
+          "site": "packages/core/dist/state-identity.js:2 snapshotIdentity",
+          "samples": 12
+        },
+        {
+          "site": "insertBefore",
+          "samples": 11
+        },
+        {
+          "site": "packages/core/dist/state-store.js:144 r",
+          "samples": 11
+        },
+        {
+          "site": "packages/core/dist/acquisition-reconciliation.js:117 (anonymous)",
+          "samples": 10
+        },
+        {
+          "site": "packages/graphql/dist/decoder.js:61 decodeAcquisition",
+          "samples": 10
+        },
+        {
+          "site": "packages/graphql/dist/http-transport.js:18 (anonymous)",
+          "samples": 10
+        },
+        {
+          "site": "apps/billing-demo/bench/matched-view.ts:112 (anonymous)",
+          "samples": 8
+        },
+        {
+          "site": "graphql/jsutils/instanceOf.mjs:23 Xr",
+          "samples": 8
+        },
+        {
+          "site": "packages/core/dist/state-store.js:168 (anonymous)",
+          "samples": 7
+        },
+        {
+          "site": "packages/core/dist/state-store.js:99 project",
+          "samples": 7
+        },
+        {
+          "site": "packages/core/dist/state-store.js:156 (anonymous)",
+          "samples": 6
+        },
+        {
+          "site": "packages/graphql/dist/decoder.js:99 decode",
+          "samples": 6
+        },
+        {
+          "site": "packages/core/dist/acquisition-scheduler.js:154 commit",
+          "samples": 5
+        },
+        {
+          "site": "packages/core/dist/state-store.js:11 field",
+          "samples": 5
+        },
+        {
+          "site": "packages/core/dist/state-store.js:83 projectRecord",
+          "samples": 5
+        },
+        {
+          "site": "packages/core/src/render3/util/stringify_utils.ts:19 renderStringify",
+          "samples": 5
+        },
+        {
+          "site": "apps/billing-demo/bench/matched-view.ts:104 (anonymous)",
+          "samples": 4
+        },
+        {
+          "site": "graphql/language/visitor.mjs:111 visit",
+          "samples": 4
+        }
+      ],
+      "topInclusiveFrames": [
+        {
+          "site": "(root)",
+          "samples": 1457
+        },
+        {
+          "site": "packages/core/dist/acquisition-scheduler.js:267 execute",
+          "samples": 1182
+        },
+        {
+          "site": "packages/core/dist/acquisition-scheduler.js:154 commit",
+          "samples": 906
+        },
+        {
+          "site": "packages/core/dist/acquisition-versions.js:74 filter",
+          "samples": 516
+        },
+        {
+          "site": "packages/core/dist/state-store.js:348 commit",
+          "samples": 327
+        },
+        {
+          "site": "packages/core/dist/state-store.js:238 update",
+          "samples": 200
+        },
+        {
+          "site": "packages/core/dist/state-store.js:483 publish",
+          "samples": 200
+        },
+        {
+          "site": "packages/core/dist/state-store.js:485 view",
+          "samples": 200
+        },
+        {
+          "site": "packages/core/dist/definition.js:15 copyInput",
+          "samples": 197
+        },
+        {
+          "site": "packages/core/dist/acquisition-reconciliation.js:10 reconcileAcquisition",
+          "samples": 186
+        },
+        {
+          "site": "packages/core/dist/acquisition-versions.js:100 change",
+          "samples": 167
+        },
+        {
+          "site": "packages/core/dist/state-store.js:141 projectionSignature",
+          "samples": 165
+        },
+        {
+          "site": "packages/core/dist/definition.js:16 copy",
+          "samples": 143
+        },
+        {
+          "site": "packages/core/dist/definition.js:64 canonicalInput",
+          "samples": 134
+        },
+        {
+          "site": "packages/core/dist/state-store.js:174 (anonymous)",
+          "samples": 108
+        },
+        {
+          "site": "packages/core/dist/state-store.js:183 (anonymous)",
+          "samples": 108
+        },
+        {
+          "site": "packages/core/dist/definition.js:11 snapshotInput",
+          "samples": 104
+        },
+        {
+          "site": "packages/core/dist/acquisition-versions.js:101 child",
+          "samples": 96
+        },
+        {
+          "site": "(idle)",
+          "samples": 73
+        },
+        {
+          "site": "packages/core/dist/state-store.js:8 pathTokens",
+          "samples": 66
+        },
+        {
+          "site": "packages/core/dist/state-store.js:144 r",
+          "samples": 64
+        },
+        {
+          "site": "packages/core/dist/state-store.js:165 record",
+          "samples": 63
+        },
+        {
+          "site": "packages/graphql/dist/definition.js:104 read",
+          "samples": 61
+        },
+        {
+          "site": "packages/core/dist/acquisition-versions.js:108 committed",
+          "samples": 58
+        },
+        {
+          "site": "packages/core/dist/state-store.js:165 (anonymous)",
+          "samples": 56
+        },
+        {
+          "site": "packages/graphql/dist/decoder.js:61 decodeAcquisition",
+          "samples": 52
+        },
+        {
+          "site": "packages/core/src/application/application_ref.ts:578 _tick",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/application/application_ref.ts:591 tickImpl",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/application/application_ref.ts:625 synchronize",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/application/application_ref.ts:654 synchronizeOnce",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/change_detection/scheduling/zoneless_scheduling_impl.ts:222 (anonymous)",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/change_detection/scheduling/zoneless_scheduling_impl.ts:257 tick",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/change_detection/scheduling/zoneless_scheduling_impl.ts:292 (anonymous)",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts:102 detectChangesInViewWhileDirty",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts:420 detectChangesInComponent",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts:441 detectChangesInViewIfAttached",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts:458 detectChangesInView",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts:520 detectChangesInChildComponents",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts:80 detectChangesInternal",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/src/zone/ng_zone.ts:564 run",
+          "samples": 42
+        },
+        {
+          "site": "packages/core/dist/state-store.js:168 (anonymous)",
+          "samples": 41
+        },
+        {
+          "site": "packages/core/dist/acquisition-coverage.js:15 fieldAtPath",
+          "samples": 40
+        },
+        {
+          "site": "apps/billing-demo/bench/matched-view.ts:232 runMatchedTrial",
+          "samples": 39
+        },
+        {
+          "site": "(garbage collector)",
+          "samples": 36
+        },
+        {
+          "site": "packages/core/dist/acquisition-coverage.js:3 pathPrefix",
+          "samples": 36
+        },
+        {
+          "site": "packages/core/dist/state-store.js:214 compute",
+          "samples": 35
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts:180 refreshView",
+          "samples": 35
+        },
+        {
+          "site": "packages/core/dist/state-store.js:156 status",
+          "samples": 34
+        },
+        {
+          "site": "packages/core/src/render3/instructions/change_detection.ts:379 detectChangesInEmbeddedViews",
+          "samples": 34
+        },
+        {
+          "site": "packages/core/src/render3/instructions/shared.ts:86 executeTemplate",
+          "samples": 34
+        },
+        {
+          "site": "packages/core/src/util/callback_scheduler.ts:59 (anonymous)",
+          "samples": 34
+        },
+        {
+          "site": "packages/core/dist/acquisition-coverage.js:30 hasOmissions",
+          "samples": 31
+        },
+        {
+          "site": "packages/core/dist/acquisition-coverage.js:31 path",
+          "samples": 31
+        },
+        {
+          "site": "packages/core/dist/definition.js:78 copyCanonicalInput",
+          "samples": 31
+        },
+        {
+          "site": "packages/core/dist/state-store.js:11 field",
+          "samples": 31
+        },
+        {
+          "site": "packages/core/dist/state-store.js:143 value",
+          "samples": 31
+        },
+        {
+          "site": "packages/core/dist/state-store.js:7 path",
+          "samples": 29
+        },
+        {
+          "site": "zw_For_1_Template",
+          "samples": 28
+        },
+        {
+          "site": "packages/core/dist/acquisition-reconciliation.js:121 path",
+          "samples": 26
+        },
+        {
+          "site": "packages/core/dist/state-store.js:6 field",
+          "samples": 26
+        }
+      ]
+    }
+  },
+  "sourceMapSha256": "7bca8108910351c561914eb1ec632e8fcadb4d0a6001c670fe05dab0f4f96549"
+}

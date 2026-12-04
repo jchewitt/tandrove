@@ -1,0 +1,1034 @@
+{
+  "measuredAt": "2026-12-04T21:51:02.115Z",
+  "sourceCommit": "8381ea4f0ec21d82b27a0348fd8baec6aa6942bc",
+  "sourceDirty": true,
+  "harnessSha256": {
+    "matched.mjs": "bec4fc057810a40824bcc8e714e66616af24bbfa191faba39957be7b5dedb3e8",
+    "matched-view.ts": "c79ac82c2fb77ded3bf591447a1acbce47584b20059e7bc342b575e831fe17a5"
+  },
+  "browserBundleSha256": "bc57b39e05a1b57335388c0064e73e86f9726ee3845dce58dde2da6475976620",
+  "environment": {
+    "node": "v24.2.0",
+    "os": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 7900X 12-Core Processor            ",
+    "logicalCpus": 24,
+    "totalMemoryBytes": 33460912128,
+    "esbuild": "0.28.1",
+    "playwright": "1.64.1",
+    "versions": {
+      "@angular/core": "21.2.25",
+      "@apollo/client": "4.3.4",
+      "apollo-angular": "14.2.0",
+      "graphql": "16.14.2",
+      "@tandrove/angular": "0.1.0-alpha.5",
+      "@tandrove/core": "0.1.0-alpha.5",
+      "@tandrove/graphql": "0.1.0-alpha.5"
+    },
+    "chromium": "156.0.8078.4"
+  },
+  "settings": {
+    "mode": "--cold-phases",
+    "pairs": 32,
+    "warmupPairs": 4,
+    "rowCounts": [1000],
+    "subscribers": 2,
+    "schedule": "One browser page, fresh Angular application and empty client cache per sample. Interleaved pairs alternate client order.",
+    "workload": "One initial list read, then one accountId refresh changing that field on every row. Both Angular views render every row.",
+    "timing": "Browser performance.now from action to both Angular DOM updates. Excludes app startup, template compilation during startup, verification and teardown. DOM updates precede screen paint.",
+    "server": "Loopback HTTP billing fixture with GraphQL validation and execution; no artificial network delay, response compression or CPU throttle.",
+    "statistics": "Median of the two central observations and nearest-rank p95 across 32 measured samples per client and size."
+  },
+  "samples": [
+    {
+      "pair": 1,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 67.40000000596046,
+      "narrowMs": 90,
+      "phases": {
+        "openToFetchMs": 0.800000011920929,
+        "fetchToResponseEndMs": 7.9000000059604645,
+        "responseEndToFirstRowMs": 55.79999998211861,
+        "firstRowToDomMs": 2.9000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 1,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 112,
+      "narrowMs": 54.599999994039536,
+      "phases": {
+        "openToFetchMs": 1.9000000059604645,
+        "fetchToResponseEndMs": 5.799999982118607,
+        "responseEndToFirstRowMs": 101.2000000178814,
+        "firstRowToDomMs": 3.0999999940395355
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 2,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 114.09999999403954,
+      "narrowMs": 53.900000005960464,
+      "phases": {
+        "openToFetchMs": 1.300000011920929,
+        "fetchToResponseEndMs": 5.799999982118607,
+        "responseEndToFirstRowMs": 103.59999999403954,
+        "firstRowToDomMs": 3.4000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 2,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 62.70000001788139,
+      "narrowMs": 92.2000000178814,
+      "phases": {
+        "openToFetchMs": 0.7000000178813934,
+        "fetchToResponseEndMs": 6.0999999940395355,
+        "responseEndToFirstRowMs": 53.599999994039536,
+        "firstRowToDomMs": 2.300000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 3,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 61.900000005960464,
+      "narrowMs": 97.7000000178814,
+      "phases": {
+        "openToFetchMs": 0.5999999940395355,
+        "fetchToResponseEndMs": 6.199999988079071,
+        "responseEndToFirstRowMs": 52.80000001192093,
+        "firstRowToDomMs": 2.300000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 3,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 114.09999999403954,
+      "narrowMs": 54.29999998211861,
+      "phases": {
+        "openToFetchMs": 1.199999988079071,
+        "fetchToResponseEndMs": 5.700000017881393,
+        "responseEndToFirstRowMs": 104,
+        "firstRowToDomMs": 3.199999988079071
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 4,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 115,
+      "narrowMs": 61.900000005960464,
+      "phases": {
+        "openToFetchMs": 1.4000000059604645,
+        "fetchToResponseEndMs": 5.5999999940395355,
+        "responseEndToFirstRowMs": 104.7000000178814,
+        "firstRowToDomMs": 3.2999999821186066
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 4,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 78,
+      "narrowMs": 100.2999999821186,
+      "phases": {
+        "openToFetchMs": 0.7000000178813934,
+        "fetchToResponseEndMs": 6,
+        "responseEndToFirstRowMs": 68.69999998807907,
+        "firstRowToDomMs": 2.5999999940395355
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 5,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 64.7999999821186,
+      "narrowMs": 96.19999998807907,
+      "phases": {
+        "openToFetchMs": 0.7999999821186066,
+        "fetchToResponseEndMs": 5.300000011920929,
+        "responseEndToFirstRowMs": 56.5,
+        "firstRowToDomMs": 2.199999988079071
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 5,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 109.19999998807907,
+      "narrowMs": 58.69999998807907,
+      "phases": {
+        "openToFetchMs": 2.5,
+        "fetchToResponseEndMs": 5.5,
+        "responseEndToFirstRowMs": 97.5,
+        "firstRowToDomMs": 3.699999988079071
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 6,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 111.80000001192093,
+      "narrowMs": 67.90000000596046,
+      "phases": {
+        "openToFetchMs": 1.5,
+        "fetchToResponseEndMs": 6.5999999940395355,
+        "responseEndToFirstRowMs": 100.40000000596046,
+        "firstRowToDomMs": 3.300000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 6,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 64.59999999403954,
+      "narrowMs": 95.40000000596046,
+      "phases": {
+        "openToFetchMs": 1,
+        "fetchToResponseEndMs": 5.9000000059604645,
+        "responseEndToFirstRowMs": 55.29999998211861,
+        "firstRowToDomMs": 2.4000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 7,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 76.80000001192093,
+      "narrowMs": 101.5,
+      "phases": {
+        "openToFetchMs": 0.5999999940395355,
+        "fetchToResponseEndMs": 5.600000023841858,
+        "responseEndToFirstRowMs": 66.89999997615814,
+        "firstRowToDomMs": 3.7000000178813934
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 7,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 125.5,
+      "narrowMs": 57.89999997615814,
+      "phases": {
+        "openToFetchMs": 2.4000000059604645,
+        "fetchToResponseEndMs": 5.5999999940395355,
+        "responseEndToFirstRowMs": 113.59999999403954,
+        "firstRowToDomMs": 3.9000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 8,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 112.19999998807907,
+      "narrowMs": 56,
+      "phases": {
+        "openToFetchMs": 1.9000000059604645,
+        "fetchToResponseEndMs": 7.199999988079071,
+        "responseEndToFirstRowMs": 100.2000000178814,
+        "firstRowToDomMs": 2.899999976158142
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 8,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 65.80000001192093,
+      "narrowMs": 90.7000000178814,
+      "phases": {
+        "openToFetchMs": 0.9000000059604645,
+        "fetchToResponseEndMs": 5.299999982118607,
+        "responseEndToFirstRowMs": 57.400000005960464,
+        "firstRowToDomMs": 2.2000000178813934
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 9,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 63.79999998211861,
+      "narrowMs": 96,
+      "phases": {
+        "openToFetchMs": 0.8999999761581421,
+        "fetchToResponseEndMs": 5.300000011920929,
+        "responseEndToFirstRowMs": 55.19999998807907,
+        "firstRowToDomMs": 2.4000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 9,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 115,
+      "narrowMs": 57.79999998211861,
+      "phases": {
+        "openToFetchMs": 1.300000011920929,
+        "fetchToResponseEndMs": 6.5,
+        "responseEndToFirstRowMs": 104.19999998807907,
+        "firstRowToDomMs": 3
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 10,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 121.2000000178814,
+      "narrowMs": 70.39999997615814,
+      "phases": {
+        "openToFetchMs": 1.800000011920929,
+        "fetchToResponseEndMs": 6.5999999940395355,
+        "responseEndToFirstRowMs": 109.80000001192093,
+        "firstRowToDomMs": 3
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 10,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 76.90000000596046,
+      "narrowMs": 109.5,
+      "phases": {
+        "openToFetchMs": 1,
+        "fetchToResponseEndMs": 7.700000017881393,
+        "responseEndToFirstRowMs": 65.5,
+        "firstRowToDomMs": 2.699999988079071
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 11,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 84.09999999403954,
+      "narrowMs": 102.10000002384186,
+      "phases": {
+        "openToFetchMs": 0.7000000178813934,
+        "fetchToResponseEndMs": 6.699999988079071,
+        "responseEndToFirstRowMs": 72.90000000596046,
+        "firstRowToDomMs": 3.7999999821186066
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 11,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 138.19999998807907,
+      "narrowMs": 64.69999998807907,
+      "phases": {
+        "openToFetchMs": 3.699999988079071,
+        "fetchToResponseEndMs": 6.5999999940395355,
+        "responseEndToFirstRowMs": 124.60000002384186,
+        "firstRowToDomMs": 3.2999999821186066
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 12,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 108,
+      "narrowMs": 59.69999998807907,
+      "phases": {
+        "openToFetchMs": 1.5999999940395355,
+        "fetchToResponseEndMs": 7,
+        "responseEndToFirstRowMs": 96.59999999403954,
+        "firstRowToDomMs": 2.800000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 12,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 67.2999999821186,
+      "narrowMs": 102,
+      "phases": {
+        "openToFetchMs": 0.8999999761581421,
+        "fetchToResponseEndMs": 7,
+        "responseEndToFirstRowMs": 57,
+        "firstRowToDomMs": 2.4000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 13,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 68,
+      "narrowMs": 99.7000000178814,
+      "phases": {
+        "openToFetchMs": 0.8999999761581421,
+        "fetchToResponseEndMs": 8.100000023841858,
+        "responseEndToFirstRowMs": 56.79999998211861,
+        "firstRowToDomMs": 2.2000000178813934
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 13,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 138,
+      "narrowMs": 67.80000001192093,
+      "phases": {
+        "openToFetchMs": 1.2000000178813934,
+        "fetchToResponseEndMs": 5.5,
+        "responseEndToFirstRowMs": 126,
+        "firstRowToDomMs": 5.299999982118607
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 14,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 146.40000000596046,
+      "narrowMs": 79.30000001192093,
+      "phases": {
+        "openToFetchMs": 1.5999999940395355,
+        "fetchToResponseEndMs": 6.199999988079071,
+        "responseEndToFirstRowMs": 124.5,
+        "firstRowToDomMs": 14.100000023841858
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 14,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 91.2000000178814,
+      "narrowMs": 127.39999997615814,
+      "phases": {
+        "openToFetchMs": 0.9000000059604645,
+        "fetchToResponseEndMs": 5.800000011920929,
+        "responseEndToFirstRowMs": 80.69999998807907,
+        "firstRowToDomMs": 3.800000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 15,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 78.5,
+      "narrowMs": 108,
+      "phases": {
+        "openToFetchMs": 1.0999999940395355,
+        "fetchToResponseEndMs": 8.599999994039536,
+        "responseEndToFirstRowMs": 66.30000001192093,
+        "firstRowToDomMs": 2.5
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 15,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 137.5,
+      "narrowMs": 77.59999999403954,
+      "phases": {
+        "openToFetchMs": 2.5,
+        "fetchToResponseEndMs": 7.699999988079071,
+        "responseEndToFirstRowMs": 123.7000000178814,
+        "firstRowToDomMs": 3.5999999940395355
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 16,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 127.59999999403954,
+      "narrowMs": 65.90000000596046,
+      "phases": {
+        "openToFetchMs": 1.800000011920929,
+        "fetchToResponseEndMs": 6.0999999940395355,
+        "responseEndToFirstRowMs": 115.09999999403954,
+        "firstRowToDomMs": 4.5999999940395355
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 16,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 75.59999999403954,
+      "narrowMs": 151.7999999821186,
+      "phases": {
+        "openToFetchMs": 1,
+        "fetchToResponseEndMs": 6,
+        "responseEndToFirstRowMs": 64.59999999403954,
+        "firstRowToDomMs": 4
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 17,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 98.90000000596046,
+      "narrowMs": 157.19999998807907,
+      "phases": {
+        "openToFetchMs": 0.9000000059604645,
+        "fetchToResponseEndMs": 6.800000011920929,
+        "responseEndToFirstRowMs": 88.39999997615814,
+        "firstRowToDomMs": 2.800000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 17,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 194.7999999821186,
+      "narrowMs": 73.59999999403954,
+      "phases": {
+        "openToFetchMs": 3.5,
+        "fetchToResponseEndMs": 10.899999976158142,
+        "responseEndToFirstRowMs": 175.5,
+        "firstRowToDomMs": 4.9000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 18,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 128.60000002384186,
+      "narrowMs": 66.2000000178814,
+      "phases": {
+        "openToFetchMs": 1.600000023841858,
+        "fetchToResponseEndMs": 8.099999994039536,
+        "responseEndToFirstRowMs": 115.59999999403954,
+        "firstRowToDomMs": 3.300000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 18,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 90.90000000596046,
+      "narrowMs": 102.7999999821186,
+      "phases": {
+        "openToFetchMs": 1,
+        "fetchToResponseEndMs": 6,
+        "responseEndToFirstRowMs": 79.80000001192093,
+        "firstRowToDomMs": 4.0999999940395355
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 19,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 75.40000000596046,
+      "narrowMs": 101.40000000596046,
+      "phases": {
+        "openToFetchMs": 1.300000011920929,
+        "fetchToResponseEndMs": 6.5,
+        "responseEndToFirstRowMs": 63.89999997615814,
+        "firstRowToDomMs": 3.7000000178813934
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 19,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 123.60000002384186,
+      "narrowMs": 62.20000001788139,
+      "phases": {
+        "openToFetchMs": 2.600000023841858,
+        "fetchToResponseEndMs": 5.899999976158142,
+        "responseEndToFirstRowMs": 111.80000001192093,
+        "firstRowToDomMs": 3.300000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 20,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 130.09999999403954,
+      "narrowMs": 65.80000001192093,
+      "phases": {
+        "openToFetchMs": 2.399999976158142,
+        "fetchToResponseEndMs": 6.4000000059604645,
+        "responseEndToFirstRowMs": 117.09999999403954,
+        "firstRowToDomMs": 4.200000017881393
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 20,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 76.30000001192093,
+      "narrowMs": 112.40000000596046,
+      "phases": {
+        "openToFetchMs": 1.300000011920929,
+        "fetchToResponseEndMs": 5.699999988079071,
+        "responseEndToFirstRowMs": 65.69999998807907,
+        "firstRowToDomMs": 3.600000023841858
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 21,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 67.40000000596046,
+      "narrowMs": 109.7999999821186,
+      "phases": {
+        "openToFetchMs": 0.800000011920929,
+        "fetchToResponseEndMs": 6.799999982118607,
+        "responseEndToFirstRowMs": 57.5,
+        "firstRowToDomMs": 2.300000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 21,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 158.69999998807907,
+      "narrowMs": 69.90000000596046,
+      "phases": {
+        "openToFetchMs": 2.2999999821186066,
+        "fetchToResponseEndMs": 6.4000000059604645,
+        "responseEndToFirstRowMs": 144.69999998807907,
+        "firstRowToDomMs": 5.300000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 22,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 135,
+      "narrowMs": 83.40000000596046,
+      "phases": {
+        "openToFetchMs": 1.800000011920929,
+        "fetchToResponseEndMs": 7.5,
+        "responseEndToFirstRowMs": 120,
+        "firstRowToDomMs": 5.699999988079071
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 22,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 93.30000001192093,
+      "narrowMs": 139.80000001192093,
+      "phases": {
+        "openToFetchMs": 1.300000011920929,
+        "fetchToResponseEndMs": 7.5999999940395355,
+        "responseEndToFirstRowMs": 80,
+        "firstRowToDomMs": 4.4000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 23,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 101.7000000178814,
+      "narrowMs": 144.40000000596046,
+      "phases": {
+        "openToFetchMs": 1,
+        "fetchToResponseEndMs": 6.200000017881393,
+        "responseEndToFirstRowMs": 90.19999998807907,
+        "firstRowToDomMs": 4.300000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 23,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 166.69999998807907,
+      "narrowMs": 90.59999999403954,
+      "phases": {
+        "openToFetchMs": 2.800000011920929,
+        "fetchToResponseEndMs": 7,
+        "responseEndToFirstRowMs": 151.59999999403954,
+        "firstRowToDomMs": 5.299999982118607
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 24,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 125.80000001192093,
+      "narrowMs": 61.80000001192093,
+      "phases": {
+        "openToFetchMs": 2.300000011920929,
+        "fetchToResponseEndMs": 7.300000011920929,
+        "responseEndToFirstRowMs": 113,
+        "firstRowToDomMs": 3.199999988079071
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 24,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 81.90000000596046,
+      "narrowMs": 111.60000002384186,
+      "phases": {
+        "openToFetchMs": 0.7999999821186066,
+        "fetchToResponseEndMs": 5.800000011920929,
+        "responseEndToFirstRowMs": 71.40000000596046,
+        "firstRowToDomMs": 3.9000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 25,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 76.69999998807907,
+      "narrowMs": 101.59999999403954,
+      "phases": {
+        "openToFetchMs": 1.0999999940395355,
+        "fetchToResponseEndMs": 6.200000017881393,
+        "responseEndToFirstRowMs": 65.7999999821186,
+        "firstRowToDomMs": 3.5999999940395355
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 25,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 129.5,
+      "narrowMs": 63.099999994039536,
+      "phases": {
+        "openToFetchMs": 2.300000011920929,
+        "fetchToResponseEndMs": 6.299999982118607,
+        "responseEndToFirstRowMs": 117.90000000596046,
+        "firstRowToDomMs": 3
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 26,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 127.60000002384186,
+      "narrowMs": 60.79999998211861,
+      "phases": {
+        "openToFetchMs": 2.4000000059604645,
+        "fetchToResponseEndMs": 8.099999994039536,
+        "responseEndToFirstRowMs": 113.2000000178814,
+        "firstRowToDomMs": 3.9000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 26,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 76.39999997615814,
+      "narrowMs": 103.90000000596046,
+      "phases": {
+        "openToFetchMs": 1.399999976158142,
+        "fetchToResponseEndMs": 8.5,
+        "responseEndToFirstRowMs": 64,
+        "firstRowToDomMs": 2.5
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 27,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 103,
+      "narrowMs": 128.5,
+      "phases": {
+        "openToFetchMs": 0.9000000059604645,
+        "fetchToResponseEndMs": 6.5999999940395355,
+        "responseEndToFirstRowMs": 91.30000001192093,
+        "firstRowToDomMs": 4.199999988079071
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 27,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 143.5,
+      "narrowMs": 75.40000000596046,
+      "phases": {
+        "openToFetchMs": 2.600000023841858,
+        "fetchToResponseEndMs": 7.199999988079071,
+        "responseEndToFirstRowMs": 130.5,
+        "firstRowToDomMs": 3.199999988079071
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 28,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 168.30000001192093,
+      "narrowMs": 71.2000000178814,
+      "phases": {
+        "openToFetchMs": 2.9000000059604645,
+        "fetchToResponseEndMs": 9.599999994039536,
+        "responseEndToFirstRowMs": 152.5,
+        "firstRowToDomMs": 3.300000011920929
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 28,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 71.19999998807907,
+      "narrowMs": 110.69999998807907,
+      "phases": {
+        "openToFetchMs": 0.8999999761581421,
+        "fetchToResponseEndMs": 6.300000011920929,
+        "responseEndToFirstRowMs": 61.099999994039536,
+        "firstRowToDomMs": 2.9000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 29,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 78.19999998807907,
+      "narrowMs": 99.59999999403954,
+      "phases": {
+        "openToFetchMs": 1.0999999940395355,
+        "fetchToResponseEndMs": 7.0999999940395355,
+        "responseEndToFirstRowMs": 66.5,
+        "firstRowToDomMs": 3.5
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 29,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 120.80000001192093,
+      "narrowMs": 63,
+      "phases": {
+        "openToFetchMs": 2.5,
+        "fetchToResponseEndMs": 5.5,
+        "responseEndToFirstRowMs": 109.40000000596046,
+        "firstRowToDomMs": 3.4000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 30,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 123.59999999403954,
+      "narrowMs": 57.599999994039536,
+      "phases": {
+        "openToFetchMs": 2.2999999821186066,
+        "fetchToResponseEndMs": 5.300000011920929,
+        "responseEndToFirstRowMs": 113,
+        "firstRowToDomMs": 3
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 30,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 73.09999999403954,
+      "narrowMs": 96.30000001192093,
+      "phases": {
+        "openToFetchMs": 1.199999988079071,
+        "fetchToResponseEndMs": 6,
+        "responseEndToFirstRowMs": 62.70000001788139,
+        "firstRowToDomMs": 3.199999988079071
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 31,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 71.09999999403954,
+      "narrowMs": 94.69999998807907,
+      "phases": {
+        "openToFetchMs": 1,
+        "fetchToResponseEndMs": 6.199999988079071,
+        "responseEndToFirstRowMs": 60.80000001192093,
+        "firstRowToDomMs": 3.0999999940395355
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 31,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 114.80000001192093,
+      "narrowMs": 60.5,
+      "phases": {
+        "openToFetchMs": 2.199999988079071,
+        "fetchToResponseEndMs": 5.100000023841858,
+        "responseEndToFirstRowMs": 104.09999999403954,
+        "firstRowToDomMs": 3.4000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 32,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 117.40000000596046,
+      "narrowMs": 57.099999994039536,
+      "phases": {
+        "openToFetchMs": 2.2000000178813934,
+        "fetchToResponseEndMs": 5.4000000059604645,
+        "responseEndToFirstRowMs": 105.39999997615814,
+        "firstRowToDomMs": 4.4000000059604645
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 32,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 74.40000000596046,
+      "narrowMs": 94.2999999821186,
+      "phases": {
+        "openToFetchMs": 1,
+        "fetchToResponseEndMs": 5,
+        "responseEndToFirstRowMs": 65.59999999403954,
+        "firstRowToDomMs": 2.800000011920929
+      },
+      "responseBytes": [198470, 84859]
+    }
+  ],
+  "summary": [
+    {
+      "rowCount": 1000,
+      "client": "apollo",
+      "samples": 32,
+      "full": {
+        "medianMs": 75.95000000298023,
+        "p95Ms": 101.7000000178814
+      },
+      "narrow": {
+        "medianMs": 101.79999999701977,
+        "p95Ms": 151.7999999821186
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "rowCount": 1000,
+      "client": "tandrove",
+      "samples": 32,
+      "full": {
+        "medianMs": 125.65000000596046,
+        "p95Ms": 168.30000001192093
+      },
+      "narrow": {
+        "medianMs": 63.04999999701977,
+        "p95Ms": 83.40000000596046
+      },
+      "responseBytes": [198470, 84859]
+    }
+  ]
+}

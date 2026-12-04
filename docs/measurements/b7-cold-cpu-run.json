@@ -1,0 +1,291 @@
+{
+  "measuredAt": "2026-12-04T21:53:07.875Z",
+  "sourceCommit": "8381ea4f0ec21d82b27a0348fd8baec6aa6942bc",
+  "sourceDirty": true,
+  "harnessSha256": {
+    "matched.mjs": "bec4fc057810a40824bcc8e714e66616af24bbfa191faba39957be7b5dedb3e8",
+    "matched-view.ts": "c79ac82c2fb77ded3bf591447a1acbce47584b20059e7bc342b575e831fe17a5",
+    "matched-cpu.mjs": "f640dce170546a3ac4e7671041dba9fbcd5fa807f2e5def7ed1eab3e7b188919"
+  },
+  "browserBundleSha256": "63fc3dde6ed92bb7b83e9b08f4689457e806e0840dca4dc61fd58335e79d3097",
+  "environment": {
+    "node": "v24.2.0",
+    "os": "win32",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 7900X 12-Core Processor            ",
+    "logicalCpus": 24,
+    "totalMemoryBytes": 33460912128,
+    "esbuild": "0.28.1",
+    "playwright": "1.64.1",
+    "versions": {
+      "@angular/core": "21.2.25",
+      "@apollo/client": "4.3.4",
+      "apollo-angular": "14.2.0",
+      "graphql": "16.14.2",
+      "@tandrove/angular": "0.1.0-alpha.5",
+      "@tandrove/core": "0.1.0-alpha.5",
+      "@tandrove/graphql": "0.1.0-alpha.5"
+    },
+    "chromium": "156.0.8078.4"
+  },
+  "settings": {
+    "mode": "--cpu-profile",
+    "pairs": 12,
+    "warmupPairs": 4,
+    "rowCounts": [1000],
+    "subscribers": 2,
+    "schedule": "One browser page, fresh Angular application and empty client cache per sample. Interleaved pairs alternate client order.",
+    "workload": "One initial list read, then one accountId refresh changing that field on every row. Both Angular views render every row.",
+    "timing": "Browser performance.now from action to both Angular DOM updates. Excludes app startup, template compilation during startup, verification and teardown. DOM updates precede screen paint.",
+    "server": "Loopback HTTP billing fixture with GraphQL validation and execution; no artificial network delay, response compression or CPU throttle.",
+    "statistics": "Median of the two central observations and nearest-rank p95 across 12 measured samples per client and size."
+  },
+  "samples": [
+    {
+      "pair": 1,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 75.30000001192093,
+      "narrowMs": 93.90000000596046,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 1,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 130.80000001192093,
+      "narrowMs": 56.30000001192093,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 2,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 107.7000000178814,
+      "narrowMs": 56,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 2,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 67.19999998807907,
+      "narrowMs": 108.19999998807907,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 3,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 74.30000001192093,
+      "narrowMs": 108.7000000178814,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 3,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 147,
+      "narrowMs": 63.69999998807907,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 4,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 133.2999999821186,
+      "narrowMs": 71.59999999403954,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 4,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 96.19999998807907,
+      "narrowMs": 151.7000000178814,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 5,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 69.19999998807907,
+      "narrowMs": 110,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 5,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 121.40000000596046,
+      "narrowMs": 68,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 6,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 122.2999999821186,
+      "narrowMs": 61.20000001788139,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 6,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 68.30000001192093,
+      "narrowMs": 100.5,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 7,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 78,
+      "narrowMs": 110.69999998807907,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 7,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 120.30000001192093,
+      "narrowMs": 60.400000005960464,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 8,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 109.5,
+      "narrowMs": 61.30000001192093,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 8,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 65,
+      "narrowMs": 92.19999998807907,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 9,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 69.7000000178814,
+      "narrowMs": 121.2999999821186,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 9,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 136.89999997615814,
+      "narrowMs": 66.5,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 10,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 125.39999997615814,
+      "narrowMs": 68.90000000596046,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 10,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 71,
+      "narrowMs": 92.2999999821186,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 11,
+      "position": 1,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 70.2000000178814,
+      "narrowMs": 98.40000000596046,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 11,
+      "position": 2,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 127.59999999403954,
+      "narrowMs": 58,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 12,
+      "position": 1,
+      "client": "tandrove",
+      "rowCount": 1000,
+      "fullMs": 118.59999999403954,
+      "narrowMs": 61.69999998807907,
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "pair": 12,
+      "position": 2,
+      "client": "apollo",
+      "rowCount": 1000,
+      "fullMs": 70.69999998807907,
+      "narrowMs": 98.40000000596046,
+      "responseBytes": [198470, 84859]
+    }
+  ],
+  "summary": [
+    {
+      "rowCount": 1000,
+      "client": "apollo",
+      "samples": 12,
+      "full": {
+        "medianMs": 70.45000000298023,
+        "p95Ms": 96.19999998807907
+      },
+      "narrow": {
+        "medianMs": 104.34999999403954,
+        "p95Ms": 151.7000000178814
+      },
+      "responseBytes": [198470, 84859]
+    },
+    {
+      "rowCount": 1000,
+      "client": "tandrove",
+      "samples": 12,
+      "full": {
+        "medianMs": 123.84999997913837,
+        "p95Ms": 147
+      },
+      "narrow": {
+        "medianMs": 61.5,
+        "p95Ms": 71.59999999403954
+      },
+      "responseBytes": [198470, 84859]
+    }
+  ]
+}

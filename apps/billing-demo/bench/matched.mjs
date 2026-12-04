@@ -12,9 +12,22 @@ import { createBillingServer } from '../../billing-api/src/server.js';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 const bench = fileURLToPath(new URL('.', import.meta.url));
-const pairs = 32;
+const mode = process.argv[2];
+assert.ok(
+  process.argv.length <= 3 &&
+    [undefined, '--cold-phases', '--cpu-profile'].includes(mode),
+  'Run with either --cold-phases or --cpu-profile, or omit both for the standard comparison.',
+);
+const cpuProfile = mode === '--cpu-profile';
+const coldPhases = mode === '--cold-phases';
+const output = join(
+  root,
+  '.artifacts',
+  mode ? 'matched' + mode.replace('--', '-') : 'matched',
+);
+const pairs = cpuProfile ? 12 : 32;
 const warmups = 4;
-const rowCounts = [100, 1000];
+const rowCounts = mode ? [1000] : [100, 1000];
 const clients = ['apollo', 'tandrove'];
 
 class ListFixture extends BillingFixture {
@@ -57,13 +70,22 @@ const browserBundle = await build({
   platform: 'browser',
   target: 'es2022',
   minify: true,
+  ...(cpuProfile && {
+    outfile: 'matched.js',
+    sourcemap: 'external',
+    minifyIdentifiers: false,
+  }),
   write: false,
   define: {
+    MATCHED_COLD_PHASES: String(coldPhases),
+    MATCHED_CPU_PROFILE: String(cpuProfile),
     ngDevMode: 'false',
     'process.env.NODE_ENV': '"production"',
   },
 });
-const bundle = browserBundle.outputFiles[0];
+const bundle = cpuProfile
+  ? browserBundle.outputFiles.find((file) => file.path.endsWith('.js'))
+  : browserBundle.outputFiles[0];
 const sha256 = (content) => createHash('sha256').update(content).digest('hex');
 const git = (...args) =>
   execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
@@ -74,10 +96,11 @@ const report = {
   sourceCommit: git('rev-parse', 'HEAD'),
   sourceDirty: Boolean(git('status', '--porcelain')),
   harnessSha256: Object.fromEntries(
-    ['matched.mjs', 'matched-view.ts'].map((name) => [
-      name,
-      sha256(readFileSync(join(bench, name))),
-    ]),
+    [
+      'matched.mjs',
+      'matched-view.ts',
+      ...(cpuProfile ? ['matched-cpu.mjs'] : []),
+    ].map((name) => [name, sha256(readFileSync(join(bench, name)))]),
   ),
   browserBundleSha256: sha256(bundle.contents),
   environment: {
@@ -104,6 +127,7 @@ const report = {
     },
   },
   settings: {
+    mode: mode ?? 'standard',
     pairs,
     warmupPairs: warmups,
     rowCounts,
@@ -116,8 +140,7 @@ const report = {
       'Browser performance.now from action to both Angular DOM updates. Excludes app startup, template compilation during startup, verification and teardown. DOM updates precede screen paint.',
     server:
       'Loopback HTTP billing fixture with GraphQL validation and execution; no artificial network delay, response compression or CPU throttle.',
-    statistics:
-      'Median of the two central observations and nearest-rank p95 across 32 measured samples per client and size.',
+    statistics: `Median of the two central observations and nearest-rank p95 across ${pairs} measured samples per client and size.`,
   },
   samples: [],
   summary: [],
@@ -159,7 +182,24 @@ try {
   );
   await page.goto(origin + '/__matched');
   await page.unroute('**/__matched');
-  await page.addScriptTag({ content: bundle.text });
+  await page.addScriptTag({
+    content: cpuProfile
+      ? bundle.text + '\n//# sourceURL=matched.js'
+      : bundle.text,
+  });
+  const collector = cpuProfile
+    ? await (
+        await import('./matched-cpu.mjs')
+      ).collectColdProfiles(
+        page,
+        output,
+        JSON.parse(
+          browserBundle.outputFiles.find((file) => file.path.endsWith('.map'))
+            .text,
+        ),
+        warmups,
+      )
+    : undefined;
 
   async function trial(client, rowCount) {
     const reset = await fetch(origin + '/__fixture/control', {
@@ -172,7 +212,7 @@ try {
     fixture.prepare(rowCount);
     const timing = await page.evaluate(
       async (input) => {
-        const { fullMs, narrowMs, fullRows, narrowRows } =
+        const { fullMs, narrowMs, fullRows, narrowRows, phases } =
           await globalThis.runMatchedTrial(input);
         // Walk all rendered cells after both clocks stop; only timings cross the automation bridge.
         for (const [phase, views] of [fullRows, narrowRows].entries()) {
@@ -189,13 +229,20 @@ try {
             }
           }
         }
-        return { fullMs, narrowMs };
+        return phases ? { fullMs, narrowMs, phases } : { fullMs, narrowMs };
       },
       { client, rowCount, endpoint: '/graphql' },
     );
     assert.deepEqual(failures, []);
-    for (const value of Object.values(timing))
+    for (const value of [timing.fullMs, timing.narrowMs])
       assert.ok(Number.isFinite(value) && value > 0);
+    if (coldPhases) {
+      const sum = Object.values(timing.phases).reduce((a, b) => a + b, 0);
+      assert.ok(
+        Math.abs(sum - timing.fullMs) < 0.001,
+        'Phase timings must cover the initial read.',
+      );
+    }
     const response = await fetch(origin + '/__fixture/requests');
     assert.equal(response.status, 200);
     const { count, records } = await response.json();
@@ -253,6 +300,7 @@ try {
       });
     }
   }
+  if (collector) await collector.finish();
 } finally {
   await browser.close();
   if (server.listening) {
@@ -262,13 +310,10 @@ try {
     });
   }
 }
-const output = join(root, '.artifacts/matched');
 mkdirSync(output, { recursive: true });
 writeFileSync(
   join(output, 'latest.json'),
   JSON.stringify(report, null, 2) + '\n',
 );
 console.log(JSON.stringify(report.summary, null, 2));
-console.log(
-  'Raw samples and provenance saved to .artifacts/matched/latest.json.',
-);
+console.log('Raw samples and provenance saved to', join(output, 'latest.json'));
