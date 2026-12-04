@@ -178,7 +178,8 @@ These are four readiness slices, not a promise of four commits or a release date
 - [ ] B7c.3 Define the supported application workload and target device, agree responsiveness and memory budgets, and measure on that device for the session duration those budgets require.
   - [x] B7c.3a Repeat eviction and reacquisition on one desktop Chromium client. Across 200 measured cycles, every sampled release had zero owners, subscriptions and in-flight requests. Post-GC heap grew by 36,464 bytes between cycles 100 and 200. The paired historical comparison traced over 99% of the earlier post-disposal increase to additional `WeakMap` backing-table capacity. See the [session measurements, attribution and reproduction steps](PERFORMANCE-MEMORY.md).
   - [x] B7c.3b Compare Apollo Angular and Tandrove on the same 100- and 1,000-row view. The [two matched runs](PERFORMANCE-APOLLO.md) identified slower initial acquisition and faster selective refresh for Tandrove at 1,000 rows.
-  - [ ] B7c.3c Profile Tandrove’s initial acquisition with two independent subscribers at 1,000 rows. Attribute the gap, then repeat the matched benchmark after any candidate change.
+  - [x] B7c.3c Profile initial acquisition at 1,000 rows. [Paired timing, Chromium CPU profiles and an isolated search experiment](PERFORMANCE-COLD-LOAD.md) traced most of the gap to checking nested-object descendants across the whole batch.
+  - [ ] B7c.3d Implement and independently review a production fix for the descendant search. Verify record identity, argument-sensitive ancestry, partially superseded writes and branch errors, then repeat the full and narrow matched workloads.
 - [x] B7d.1 Complete a [preliminary API/compatibility audit](BASE-API-AUDIT.md) and correct stale feature claims and invalid endpoint examples.
 - [ ] B7d.2 Reconcile the final candidate with trial/scale findings and record the independent base/extension-readiness decision. AX2–AX4 stay open until then.
 

@@ -1,0 +1,33 @@
+diff --git a/packages/core/src/acquisition-versions.ts b/packages/core/src/acquisition-versions.ts
+index 0494735..46dec3d 100644
+--- a/packages/core/src/acquisition-versions.ts
++++ b/packages/core/src/acquisition-versions.ts
+@@ -139,4 +139,14 @@ export class AcquisitionVersions {
+     // A context-only object marker must not clear newer branch error metadata
+     // when all of this response's descendant changes have been excluded.
++    if (!eligible.some((change) => change.kind === 'object'))
++      return { changes: eligible, superseded };
++    const pathsByRecord = new Map<string, FieldPath[]>();
++    for (const change of eligible) {
++      if (!('path' in change)) continue;
++      const key = canonicalInput(change.record);
++      const paths = pathsByRecord.get(key);
++      if (paths) paths.push(change.path);
++      else pathsByRecord.set(key, [change.path]);
++    }
+     return {
+       superseded,
+@@ -144,10 +154,7 @@ export class AcquisitionVersions {
+         (change) =>
+           change.kind !== 'object' ||
+-          eligible.some(
+-            (child) =>
+-              'path' in child &&
+-              canonicalInput(child.record) === canonicalInput(change.record) &&
+-              child.path.length > change.path.length &&
+-              pathPrefix(change.path, child.path),
++          pathsByRecord.get(canonicalInput(change.record))!.some(
++            (path) =>
++              path.length > change.path.length && pathPrefix(change.path, path),
+           ),
+       ),
