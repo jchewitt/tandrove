@@ -245,7 +245,7 @@ A second comparison ran fresh Node processes in baseline, candidate, candidate, 
 
 ### Remaining investigation
 
-In two [matched Angular benchmark runs](PERFORMANCE-APOLLO.md), Tandrove took about 48–50 ms longer than Apollo to load 1,000 rows into two subscribers and about 34–37 ms less to refresh the account IDs. The [cold-load profile and isolated experiment](PERFORMANCE-COLD-LOAD.md) identify the nested-object descendant search in request-version filtering as the first fix to validate.
+In the original [matched Angular benchmark](PERFORMANCE-APOLLO.md), Tandrove took about 48–50 ms longer than Apollo to load 1,000 rows into two subscribers and about 34–37 ms less to refresh the account IDs. The [production fix and repeat measurements](PERFORMANCE-COLD-LOAD.md#production-fix) address the nested-object descendant search in request-version filtering.
 
 Timing and memory numbers are evidence, not automatically accepted budgets. Do not increase a budget to make a slow baseline pass. Establish application responsiveness and retained-memory budgets on the intended workload/device after profiling and rerunning any fixes.
 

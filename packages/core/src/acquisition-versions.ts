@@ -11,6 +11,32 @@ interface Stamp {
 }
 type FieldChange = Extract<StateChange, { readonly path: FieldPath }>;
 
+/** A context marker can update its branch only if a descendant survived filtering. */
+function retainObjectContexts(
+  changes: readonly StateChange[],
+): readonly StateChange[] {
+  if (!changes.some((change) => change.kind === 'object')) return changes;
+
+  const pathsByRecord = new Map<string, FieldPath[]>();
+  for (const change of changes) {
+    if (!('path' in change)) continue;
+    const record = canonicalInput(change.record);
+    const paths = pathsByRecord.get(record);
+    if (paths) paths.push(change.path);
+    else pathsByRecord.set(record, [change.path]);
+  }
+  return changes.filter(
+    (change) =>
+      change.kind !== 'object' ||
+      pathsByRecord
+        .get(canonicalInput(change.record))!
+        .some(
+          (path) =>
+            path.length > change.path.length && pathPrefix(change.path, path),
+        ),
+  );
+}
+
 /** Local request/invalidations only. These numbers do not describe server revisions. */
 export class AcquisitionVersions {
   private clock = 0;
@@ -138,20 +164,7 @@ export class AcquisitionVersions {
     });
     // A context-only object marker must not clear newer branch error metadata
     // when all of this response's descendant changes have been excluded.
-    return {
-      superseded,
-      changes: eligible.filter(
-        (change) =>
-          change.kind !== 'object' ||
-          eligible.some(
-            (child) =>
-              'path' in child &&
-              canonicalInput(child.record) === canonicalInput(change.record) &&
-              child.path.length > change.path.length &&
-              pathPrefix(change.path, child.path),
-          ),
-      ),
-    };
+    return { superseded, changes: retainObjectContexts(eligible) };
   }
 
   /** Reserve structural barriers before commit notifies reentrant consumers. */
