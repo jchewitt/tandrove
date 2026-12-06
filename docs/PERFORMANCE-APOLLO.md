@@ -1,6 +1,6 @@
 # Matched Apollo Angular and Tandrove large-list benchmark
 
-At 1,000 rows Apollo completed the initial read sooner in all 64 measured pairs. Tandrove completed the subsequent account ID refresh sooner in all 64. Initial acquisition is the next target for PERF-01. Profile the path from the first watch to both populated lists, then rerun both operations to check that any improvement preserves selective refresh performance.
+At 1,000 rows Apollo completed the initial read sooner in all 64 measured pairs. Tandrove completed the subsequent account ID refresh sooner in all 64. The [December 4 cold-load profile](PERFORMANCE-COLD-LOAD.md) follows the initial read through both populated lists and tests the largest measured cost.
 
 Each cell gives the latency in milliseconds for run 1 / run 2. Runs used separate Chromium processes on the same Ryzen 9 7900X desktop. The p95 is the 31st sorted observation of 32 per client and size in each run. [Run 1](measurements/b7-apollo-angular-1.json) · [Run 2](measurements/b7-apollo-angular-2.json)
 

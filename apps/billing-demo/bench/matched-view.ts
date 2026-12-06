@@ -40,6 +40,11 @@ interface Watcher {
   readonly narrow: () => Promise<unknown>;
 }
 
+// The benchmark build erases these probes from the standard comparison.
+declare const MATCHED_COLD_PHASES: boolean;
+declare const MATCHED_CPU_PROFILE: boolean;
+let firstRowAt: number | undefined;
+
 // Both adapters feed the same keyed Angular list and render all selected values.
 function row(
   id: unknown,
@@ -48,6 +53,9 @@ function row(
   status: unknown,
   name: unknown,
 ): Row {
+  if (MATCHED_COLD_PHASES && firstRowAt === undefined) {
+    firstRowAt = performance.now();
+  }
   return {
     id: String(id),
     text: [id, account, amount, status, name].join('|'),
@@ -137,6 +145,7 @@ function measureRender(
   count: number,
   revision: number,
   start: () => void | Promise<unknown>,
+  coldWindow?: { start: number; end: number },
 ): Promise<number> {
   const expectedAccount = `A-ledger-1-v${revision}`;
   return new Promise<number>((resolve, reject) => {
@@ -161,6 +170,7 @@ function measureRender(
         )
       ) {
         cleanup();
+        if (MATCHED_COLD_PHASES && coldWindow) coldWindow.end = end;
         resolve(end - begin);
       }
     });
@@ -179,12 +189,35 @@ function measureRender(
       20000,
     );
     const begin = performance.now();
+    if (MATCHED_COLD_PHASES && coldWindow) coldWindow.start = begin;
     try {
       Promise.resolve(start()).catch(fail);
     } catch (error) {
       fail(error);
     }
   });
+}
+
+function coldPhases(endpoint: string, window: { start: number; end: number }) {
+  const requests = performance
+    .getEntriesByName(new URL(endpoint, location.href).href, 'resource')
+    .map((entry) => entry as PerformanceResourceTiming)
+    .filter(
+      (entry) =>
+        entry.startTime >= window.start && entry.startTime <= window.end,
+    );
+  if (requests.length !== 1 || firstRowAt === undefined)
+    throw Error('Expected one cold HTTP request and a populated view');
+  const { startTime, responseEnd } = requests[0]!;
+  const phases = {
+    openToFetchMs: startTime - window.start,
+    fetchToResponseEndMs: responseEnd - startTime,
+    responseEndToFirstRowMs: firstRowAt - responseEnd,
+    firstRowToDomMs: window.end - firstRowAt,
+  };
+  if (Object.values(phases).some((ms) => !Number.isFinite(ms) || ms < 0))
+    throw Error('Invalid cold-load phase ordering');
+  return phases;
 }
 
 // Capture every rendered value after stopping each timer for the server fixture's assertions.
@@ -230,19 +263,36 @@ async function runMatchedTrial({
     } else app.injector.get(BILLING_CLIENT);
     await app.whenStable();
     const openWatcher = client === 'apollo' ? watchApollo : watchTandrove;
-    const fullMs = await measureRender(host, rowCount, 1, () => {
-      view.watchers.set(
-        runInInjectionContext(app.injector, () => [
-          openWatcher(),
-          openWatcher(),
-        ]),
-      );
-    });
+    const coldWindow = MATCHED_COLD_PHASES ? { start: 0, end: 0 } : undefined;
+    if (MATCHED_COLD_PHASES) {
+      performance.clearResourceTimings();
+      firstRowAt = undefined;
+    }
+    if (MATCHED_CPU_PROFILE) console.profile(client);
+    const fullMs = await measureRender(
+      host,
+      rowCount,
+      1,
+      () => {
+        view.watchers.set(
+          runInInjectionContext(app.injector, () => [
+            openWatcher(),
+            openWatcher(),
+          ]),
+        );
+      },
+      coldWindow,
+    );
+    if (MATCHED_CPU_PROFILE) console.profileEnd(client);
     const fullRows = capture(host);
     const narrowMs = await measureRender(host, rowCount, 2, () =>
       view.watchers()[0]!.narrow(),
     );
-    return { fullMs, narrowMs, fullRows, narrowRows: capture(host) };
+    const phases =
+      MATCHED_COLD_PHASES && coldWindow
+        ? coldPhases(endpoint, coldWindow)
+        : undefined;
+    return { fullMs, narrowMs, fullRows, narrowRows: capture(host), phases };
   } finally {
     try {
       app.destroy();
