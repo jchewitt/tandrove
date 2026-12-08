@@ -4,7 +4,9 @@ import {
   AcquisitionCancelledError,
   AcquisitionClient,
   AcquisitionSupersededError,
+  StateStore,
 } from '../dist/index.js';
+import { AcquisitionVersions } from '../dist/acquisition-versions.js';
 
 const field = (name, children = [], options = {}) => ({
   name,
@@ -253,6 +255,96 @@ test('null, replacement and ancestor-error barriers exclude only their own recor
     { ...result[3].data.user },
     { name: 'old name', nickname: 'read nickname' },
   );
+});
+
+test('a late user read preserves a newer branch error in one tenant and commits the eligible sibling in another', async (t) => {
+  const [first, second] = identities;
+  const object = { kind: 'object', path: path('user'), identity: { id: 'u' } };
+  const nested = (name, value) => ({
+    kind: 'write',
+    path: path('user', name),
+    value,
+  });
+  const users = (label) =>
+    [first, second].map((identity) =>
+      record(identity, [
+        object,
+        nested('name', label),
+        nested('nickname', label),
+      ]),
+    );
+  const f = setup(t, [field('user', [field('name'), field('nickname')])]);
+  const handle = await seed(f, users('initial'));
+
+  const older = assert.rejects(
+    handle.refresh('user'),
+    AcquisitionSupersededError,
+  );
+  await until(() => f.reads.length === 2);
+  const newer = assert.rejects(handle.refresh('user.name'), /user unavailable/);
+  await until(() => f.reads.length === 3);
+  f.reads[2].resolve([
+    record(first, [
+      { kind: 'error', path: path('user'), message: 'user unavailable' },
+    ]),
+    record(second, [object, nested('name', 'newer name')]),
+  ]);
+  await newer;
+  f.reads[1].resolve(users('older response'));
+  await older;
+
+  const [failed, recovered] = handle.getSnapshot().records;
+  assert.deepEqual(
+    { ...failed.data.user },
+    { name: 'initial', nickname: 'initial' },
+  );
+  assert.equal(
+    failed.fields.find((f) => f.path[1] === 'nickname').error,
+    'user unavailable',
+  );
+  assert.deepEqual(
+    { ...recovered.data.user },
+    { name: 'newer name', nickname: 'older response' },
+  );
+});
+
+test('object context uses eligible strict descendants for the same canonical record and argument path, preserving change order', () => {
+  const english = { name: 'label', arguments: { lang: 'en', style: 'short' } };
+  const french = { name: 'label', arguments: { lang: 'fr', style: 'short' } };
+  const reordered = {
+    name: 'label',
+    arguments: { style: 'short', lang: 'en' },
+  };
+  const object = { kind: 'object', record: identities[0], path: [english] };
+  const otherTenant = { ...object, record: identities[1] };
+  const otherArgument = { ...object, path: [french] };
+  const membership = { kind: 'membership', records: identities };
+  const store = new StateStore();
+  const versions = new AcquisitionVersions();
+  for (const fieldChange of [
+    { kind: 'error', message: 'translation failed' },
+    { kind: 'stale' },
+    { kind: 'object' },
+  ]) {
+    const child = {
+      ...fieldChange,
+      record: { id: '1', tenant: 'A' },
+      path: [reordered, ...path('detail')],
+    };
+    const filtered = versions.filter(
+      1,
+      [membership, otherArgument, child, otherTenant, object],
+      store,
+      'localized',
+    );
+    // A nested object supplies context for its parent, even when it has no
+    // eligible descendant of its own. An equal-length path cannot support itself.
+    const expected =
+      fieldChange.kind === 'object'
+        ? [membership, object]
+        : [membership, child, object];
+    assert.deepEqual(filtered, { changes: expected, superseded: false });
+  }
 });
 
 test('reentrant patches and owner disposal preserve barriers for peers completing an older read', async (t) => {

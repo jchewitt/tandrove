@@ -37,7 +37,24 @@ We then ran the original uninstrumented benchmark in a separate checkout, first 
 
 The mean paired gap in this experiment fell from **73.50 ms to 7.95 ms**, an 89% reduction. Restoring the original search brought the gap back. Absolute times varied between sessions, including the original 49 ms finding. The experiment identifies the cross-record scan as the dominant cause on this workload. Tandrove’s indexed initial read still took longer than Apollo’s on average.
 
-The index is a diagnostic patch. The next production task is to validate partially superseded nested updates, errors on an object whose children were all excluded, argument-sensitive paths, record identities across tenants, and change order. Repeat both load and field-refresh measurements with that reviewed implementation.
+The archived patch isolates the effect of indexing. The production change and its checks follow below.
+
+## Production fix
+
+Tandrove now groups eligible field paths by canonical record identity for the duration of a single response. After version filtering, an object marker can consult those paths to determine whether a strict descendant survived. The existing argument-aware prefix comparison and output order are preserved. A response containing only leaf changes skips index construction.
+
+The public-client race test starts two reads of the same nested object and finishes the narrower read first. When the older response arrives, one tenant keeps its newer branch error. Another tenant with the same invoice ID keeps its newer name and receives the eligible nickname. A focused filter test also checks equivalent record keys and argument objects built in different orders, strict ancestry, error and stale changes, nested markers, and output order.
+
+The December 6 benchmark used the standard, uninstrumented `pnpm measure:apollo` command in baseline, production fix, production fix, baseline order. Each run measured 32 pairs per size after warmup. At 1,000 invoices the average paired initial-load gap fell from **48.70 ms to 4.00 ms**, a 92% reduction on this desktop. Tandrove retained a mean paired advantage of 34.54–35.44 ms on the selective refresh. Every measured pair passed the same two-request, response-size and rendered-row checks. [Paired observations, environment and source/build hashes](measurements/b7-production-descendant-abba.json)
+
+| 1,000 rows       | Apollo initial median | Tandrove initial median | Mean paired initial gap | Apollo refresh median | Tandrove refresh median |
+| ---------------- | --------------------: | ----------------------: | ----------------------: | --------------------: | ----------------------: |
+| Baseline 1       |              72.40 ms |               123.00 ms |               +49.66 ms |              96.65 ms |                61.10 ms |
+| Production fix 1 |              71.80 ms |                75.40 ms |                +3.19 ms |              96.05 ms |                59.90 ms |
+| Production fix 2 |              71.10 ms |                78.55 ms |                +4.80 ms |              93.95 ms |                60.15 ms |
+| Baseline 2       |              72.15 ms |               120.20 ms |               +47.74 ms |              95.75 ms |                59.30 ms |
+
+At 100 invoices the mean paired initial-load gaps with the fix were +0.10 and +0.45 ms. The account ID refresh completed 4.23 and 3.55 ms sooner than Apollo in those runs. To reproduce the production comparison, run the standard command at the parent revision recorded in the archive, twice with the production fix and once more at the parent, saving the report after each run.
 
 ## Reproduce
 
